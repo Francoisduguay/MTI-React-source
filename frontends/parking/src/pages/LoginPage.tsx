@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { useAuth } from '../App'
-import { mockApi, type ApiError } from '../mocks/api'
+import { useAuth } from '@/features/auth/AuthProvider'
+import { mockApi, type ApiError } from '@/mocks/api'
+
 
 export default function LoginPage() {
   const { login } = useAuth()

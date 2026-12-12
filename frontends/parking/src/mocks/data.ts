@@ -1,4 +1,6 @@
 // Données de démonstration, chargées en mémoire au démarrage de l'application.
+
+import { nextWorkingDays } from '@/lib/dates'
 import type { Role } from './api'
 
 export interface MockUser {
@@ -35,21 +37,6 @@ export const spots: SpotRecord[] = [
   { id: 's-b1', number: 'B-01', level: 'Sous-sol -2', holderId: null },
   { id: 's-b2', number: 'B-02', level: 'Sous-sol -2', holderId: null },
 ]
-
-/** Prochains jours ouvrés (sans gestion des jours fériés dans le bouchon). */
-export function nextWorkingDays(n: number, from = new Date()): string[] {
-  const out: string[] = []
-  const d = new Date(from)
-  d.setHours(12, 0, 0, 0)
-  while (out.length < n) {
-    d.setDate(d.getDate() + 1)
-    if (d.getDay() !== 0 && d.getDay() !== 6) {
-      const pad = (x: number) => String(x).padStart(2, '0')
-      out.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`)
-    }
-  }
-  return out
-}
 
 const [d1, d2, d3] = nextWorkingDays(3)
 

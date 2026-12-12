@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { mockApi, nextWorkingDays, type ApiError, type DayDto, type SpotState } from '../mocks/api'
+import { formatDayShort, nextWorkingDays } from '@/lib/dates'
+import { mockApi, type ApiError, type DayDto, type SpotState } from '@/mocks/api'
 
 const LABELS: Record<SpotState, string> = { HOLDER: 'Titulaire présent', RELEASED: 'Libérée', FREE: 'Libre', BOOKED: 'Réservée' }
 
@@ -42,7 +43,7 @@ export default function DayPage() {
       <div className="row filters" role="tablist" aria-label="Jour">
         {days.map((d) => (
           <button key={d} role="tab" aria-selected={d === date} className={`btn btn--small${d === date ? ' btn--primary' : ''}`} onClick={() => setDate(d)}>
-            {new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}
+            {formatDayShort(d)}
           </button>
         ))}
       </div>

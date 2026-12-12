@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { mockApi, nextWorkingDays, type ApiError, type MeDto } from '../mocks/api'
-
-const label = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
+import { formatDayLong, nextWorkingDays } from '@/lib/dates'
+import { mockApi, type ApiError, type MeDto } from '@/mocks/api'
 
 export default function MySpotPage() {
   const [me, setMe] = useState<MeDto | null>(null)
@@ -43,13 +42,13 @@ export default function MySpotPage() {
                 <label key={d} className={`release-day${isReleased ? ' release-day--released' : ''}${taken ? ' release-day--taken' : ''}`}>
                   {isReleased ? (
                     <>
-                      <span>{label(d)}</span>
+                      <span>{formatDayLong(d)}</span>
                       {taken ? <span className="small">réservée par un collègue</span> : <button type="button" className="btn btn--ghost btn--small" onClick={() => run(() => mockApi.takeBack(d))}>Reprendre</button>}
                     </>
                   ) : (
                     <>
                       <input type="checkbox" checked={selected.includes(d)} onChange={(e) => setSelected(e.target.checked ? [...selected, d] : selected.filter((x) => x !== d))} />
-                      <span>{label(d)}</span>
+                      <span>{formatDayLong(d)}</span>
                     </>
                   )}
                 </label>
@@ -67,7 +66,7 @@ export default function MySpotPage() {
           <ul className="stack stack--small">
             {me.bookings.map((b) => (
               <li key={b.id} className="card row row--between">
-                <span>{label(b.day)} — place <strong>{b.spotNumber}</strong> ({b.level})</span>
+                <span>{formatDayLong(b.day)} — place <strong>{b.spotNumber}</strong> ({b.level})</span>
                 <button className="btn btn--ghost btn--small" onClick={() => run(() => mockApi.cancel(b.day))}>Annuler</button>
               </li>
             ))}

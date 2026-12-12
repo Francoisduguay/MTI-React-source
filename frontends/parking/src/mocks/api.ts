@@ -197,8 +197,6 @@ void addDays; void requireAdmin; void isAdmin; void nameOf; void summary; void u
 // ======================================================================
 import { bookings, releases, spots, type SpotRecord } from './data'
 
-export { nextWorkingDays } from './data'
-
 export type SpotState = 'HOLDER' | 'RELEASED' | 'FREE' | 'BOOKED'
 
 export interface SpotDayDto {

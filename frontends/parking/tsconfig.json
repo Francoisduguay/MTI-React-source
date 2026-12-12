@@ -6,6 +6,7 @@
       "DOM",
       "DOM.Iterable"
     ],
+    
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
@@ -19,7 +20,11 @@
     "moduleDetection": "force",
     "allowImportingTsExtensions": false,
     "noEmit": true,
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo"
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+    "paths": {
+  "@/*": ["./src/*"]
+}
+    
   },
   "include": [
     "src",
