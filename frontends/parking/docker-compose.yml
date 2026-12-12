@@ -1,0 +1,5 @@
+services:
+  front-parking:
+    build: .
+    ports:
+      - "5127:80"

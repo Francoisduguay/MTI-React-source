@@ -1,0 +1,78 @@
+import { useEffect, useState } from 'react'
+import { mockApi, type ApiError, type SpotDto, type UsageDto, type UserSummary } from '../mocks/api'
+
+export default function ParkingAdminPage() {
+  const [spots, setSpots] = useState<SpotDto[]>([])
+  const [usage, setUsage] = useState<UsageDto[]>([])
+  const [people, setPeople] = useState<UserSummary[]>([])
+  const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7))
+  const [number, setNumber] = useState('')
+  const [level, setLevel] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [reload, setReload] = useState(0)
+
+  useEffect(() => {
+    mockApi.listSpots().then(setSpots).catch((e: ApiError) => setError(e.message))
+    mockApi.candidates().then(setPeople).catch(() => setPeople([]))
+  }, [reload])
+
+  useEffect(() => {
+    mockApi.usage(month).then(setUsage).catch((e: ApiError) => setError(e.message))
+  }, [month, reload])
+
+  async function run(action: () => Promise<unknown>) {
+    setError(null)
+    try {
+      await action()
+      setReload((n) => n + 1)
+    } catch (e) {
+      const err = e as ApiError
+      setError(err.fields ? Object.values(err.fields).join(' · ') : err.message)
+    }
+  }
+
+  return (
+    <div>
+      <h1>Administration du parking</h1>
+      {error && <div className="alert alert--error">{error}</div>}
+      <div className="grid grid--2">
+        <div className="card">
+          <h2>Places et titulaires</h2>
+          <table className="table table--compact">
+            <tbody>
+              {spots.map((s) => (
+                <tr key={s.id}>
+                  <td><strong>{s.number}</strong><div className="small muted">{s.level}</div></td>
+                  <td>
+                    <select value={s.holderId ?? ''} onChange={(e) => run(() => mockApi.setHolder(s.id, e.target.value || null))} aria-label={`Titulaire de ${s.number}`}>
+                      <option value="">Sans titulaire</option>
+                      {people.map((p) => <option key={p.id} value={p.id}>{p.displayName}</option>)}
+                    </select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="row section">
+            <input placeholder="Numéro (ex. C-01)" value={number} onChange={(e) => setNumber(e.target.value)} />
+            <input placeholder="Niveau" value={level} onChange={(e) => setLevel(e.target.value)} />
+            <button className="btn btn--small" onClick={() => run(() => mockApi.createSpot(number, level)).then(() => { setNumber(''); setLevel('') })}>Ajouter</button>
+          </div>
+        </div>
+        <div className="card stack stack--small">
+          <div className="row row--between">
+            <h2>Utilisation</h2>
+            <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
+          </div>
+          {usage.map((u) => (
+            <div key={u.spotId} className="usage-row">
+              <strong>{u.number}</strong>
+              <progress className="progress" value={u.rate} max={100} />
+              <span className="num">{u.rate} % ({u.usedDays}/{u.workingDays} j)</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
