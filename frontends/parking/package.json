@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint:styles": "sass --no-source-map src/styles/main.scss > /dev/null"
+    "lint:styles": "sass --no-source-map src/styles/main.scss > /dev/null",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:report": "playwright show-report"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -15,6 +18,8 @@
     "react-router": "^8.5.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
