@@ -1,0 +1,9 @@
+@use '../../../styles/tokens' as *;
+
+.section {
+  margin-top: $space-6;
+
+  > h2 {
+    margin-bottom: $space-3;
+  }
+}

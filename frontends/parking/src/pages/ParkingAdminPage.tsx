@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Select, Text } from '@/components/ui'
+import { Page } from '@/components/layout'
+import { Alert, Button, Card, Grid, Row, Select, Stack, Text } from '@/components/ui'
 import { mockApi, type ApiError, type SpotDto, type UsageDto, type UserSummary } from '@/mocks/api'
 
 export default function ParkingAdminPage() {
@@ -33,11 +34,11 @@ export default function ParkingAdminPage() {
   }
 
   return (
-    <div>
+    <Page>
       <h1>Administration du parking</h1>
       {error && <Alert tone="error">{error}</Alert>}
-      <div className="grid grid--2">
-        <div className="card">
+      <Grid>
+        <Card>
           <h2>Places et titulaires</h2>
           <table className="table table--compact">
             <tbody>
@@ -62,21 +63,23 @@ export default function ParkingAdminPage() {
             <input placeholder="Niveau" value={level} onChange={(e) => setLevel(e.target.value)} />
             <Button size="small" onClick={() => run(() => mockApi.createSpot(number, level)).then(() => { setNumber(''); setLevel('') })}>Ajouter</Button>
           </div>
-        </div>
-        <div className="card stack stack--small">
-          <div className="row row--between">
-            <h2>Utilisation</h2>
-            <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
-          </div>
-          {usage.map((u) => (
-            <div key={u.spotId} className="usage-row">
-              <strong>{u.number}</strong>
-              <progress className="progress" value={u.rate} max={100} />
-              <span className="num">{u.rate} % ({u.usedDays}/{u.workingDays} j)</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+        </Card>
+        <Card>
+          <Stack gap="small">
+            <Row justify="between">
+              <h2>Utilisation</h2>
+              <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
+            </Row>
+            {usage.map((u) => (
+              <div key={u.spotId} className="usage-row">
+                <strong>{u.number}</strong>
+                <progress className="progress" value={u.rate} max={100} />
+                <span className="num">{u.rate} % ({u.usedDays}/{u.workingDays} j)</span>
+              </div>
+            ))}
+          </Stack>
+        </Card>
+      </Grid>
+    </Page>
   )
 }

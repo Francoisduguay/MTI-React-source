@@ -1,27 +1,22 @@
 import type { ReactNode } from 'react'
-import { NavLink } from 'react-router'
-import { Badge, Button } from '@/components/ui'
+import { AppLayout as Layout, type NavItem } from '@/components/layout'
 import { useAuth } from '@/features/auth/AuthProvider'
 
+const NAV: NavItem[] = [
+  { to: '/', label: 'Places du jour', end: true },
+  { to: '/me', label: 'Ma place' },
+]
+
+const ADMIN_NAV: NavItem[] = [{ to: '/admin', label: 'Administration' }]
+
+/** Branche le gabarit AppLayout sur la session : navigation selon le rôle, nom, déconnexion. */
 export function AppLayout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
   if (!user) return <>{children}</>
+  const isAdmin = user.role === 'ADMIN'
   return (
-    <div className="app">
-      <header className="app-header">
-        <div className="app-header__brand">Parking d'entreprise</div>
-        <nav className="app-header__nav">
-          <NavLink to="/" end>Places du jour</NavLink>
-          <NavLink to="/me">Ma place</NavLink>
-          {user.role === 'ADMIN' && <NavLink to="/admin">Administration</NavLink>}
-        </nav>
-        <div className="app-header__user">
-          <span className="app-header__name">{user.displayName}</span>
-          {user.role === 'ADMIN' && <Badge tone="accent">admin</Badge>}
-          <Button variant="ghost" size="small" onClick={logout}>Déconnexion</Button>
-        </div>
-      </header>
-      <main className="app-main">{children}</main>
-    </div>
+    <Layout brand="Parking d'entreprise" nav={isAdmin ? [...NAV, ...ADMIN_NAV] : NAV} userName={user.displayName} isAdmin={isAdmin} onLogout={logout}>
+      {children}
+    </Layout>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Loader, Text } from '@/components/ui'
+import { Page, Section } from '@/components/layout'
+import { Alert, Button, Card, Loader, Stack, Text } from '@/components/ui'
 import { formatDayLong, nextWorkingDays } from '@/lib/dates'
 import { mockApi, type ApiError, type MeDto } from '@/mocks/api'
 
@@ -29,40 +30,41 @@ export default function MySpotPage() {
   const upcoming = nextWorkingDays(15)
 
   return (
-    <div className="narrow-page">
+    <Page narrow>
       <h1>Ma place</h1>
       {error && <Alert tone="error">{error}</Alert>}
       {me.spot ? (
-        <div className="card stack">
-          <p>Vous êtes titulaire de la place <strong>{me.spot.number}</strong> ({me.spot.level}). Libérez-la les jours où vous êtes absent.</p>
-          <div className="release-grid">
-            {upcoming.map((d) => {
-              const isReleased = me.releases.includes(d)
-              const taken = me.releasesTaken.includes(d)
-              return (
-                <label key={d} className={`release-day${isReleased ? ' release-day--released' : ''}${taken ? ' release-day--taken' : ''}`}>
-                  {isReleased ? (
-                    <>
-                      <span>{formatDayLong(d)}</span>
-                      {taken ? <Text size="small">réservée par un collègue</Text> : <Button variant="ghost" size="small" onClick={() => run(() => mockApi.takeBack(d))}>Reprendre</Button>}
-                    </>
-                  ) : (
-                    <>
-                      <input type="checkbox" checked={selected.includes(d)} onChange={(e) => setSelected(e.target.checked ? [...selected, d] : selected.filter((x) => x !== d))} />
-                      <span>{formatDayLong(d)}</span>
-                    </>
-                  )}
-                </label>
-              )
-            })}
-          </div>
-          <Button variant="primary" disabled={selected.length === 0} onClick={() => run(() => mockApi.release(selected))}>Libérer {selected.length} jour(s)</Button>
-        </div>
+        <Card>
+          <Stack>
+            <p>Vous êtes titulaire de la place <strong>{me.spot.number}</strong> ({me.spot.level}). Libérez-la les jours où vous êtes absent.</p>
+            <div className="release-grid">
+              {upcoming.map((d) => {
+                const isReleased = me.releases.includes(d)
+                const taken = me.releasesTaken.includes(d)
+                return (
+                  <label key={d} className={`release-day${isReleased ? ' release-day--released' : ''}${taken ? ' release-day--taken' : ''}`}>
+                    {isReleased ? (
+                      <>
+                        <span>{formatDayLong(d)}</span>
+                        {taken ? <Text size="small">réservée par un collègue</Text> : <Button variant="ghost" size="small" onClick={() => run(() => mockApi.takeBack(d))}>Reprendre</Button>}
+                      </>
+                    ) : (
+                      <>
+                        <input type="checkbox" checked={selected.includes(d)} onChange={(e) => setSelected(e.target.checked ? [...selected, d] : selected.filter((x) => x !== d))} />
+                        <span>{formatDayLong(d)}</span>
+                      </>
+                    )}
+                  </label>
+                )
+              })}
+            </div>
+            <Button variant="primary" disabled={selected.length === 0} onClick={() => run(() => mockApi.release(selected))}>Libérer {selected.length} jour(s)</Button>
+          </Stack>
+        </Card>
       ) : (
         <Text as="p" tone="muted">Vous n'avez pas de place attitrée : réservez une place libérée depuis « Places du jour ».</Text>
       )}
-      <div className="section">
-        <h2>Mes réservations</h2>
+      <Section title="Mes réservations">
         {me.bookings.length === 0 ? <Text as="p" tone="muted">Aucune.</Text> : (
           <ul className="stack stack--small">
             {me.bookings.map((b) => (
@@ -73,7 +75,7 @@ export default function MySpotPage() {
             ))}
           </ul>
         )}
-      </div>
-    </div>
+      </Section>
+    </Page>
   )
 }

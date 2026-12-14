@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Page, PageHeader } from '@/components/layout'
 import { Alert, Button, EmptyState, Loader, Text } from '@/components/ui'
 import { formatDayShort, nextWorkingDays } from '@/lib/dates'
 import { mockApi, type ApiError, type DayDto, type SpotState } from '@/mocks/api'
@@ -34,13 +35,8 @@ export default function DayPage() {
   const mine = view?.spots.find((s) => s.mine && s.state === 'BOOKED')
 
   return (
-    <div>
-      <div className="page-header">
-        <div>
-          <h1>Places du jour</h1>
-          <p>{view ? `${view.freeSpots} place(s) libre(s)` : '…'}</p>
-        </div>
-      </div>
+    <Page>
+      <PageHeader title="Places du jour" subtitle={view ? `${view.freeSpots} place(s) libre(s)` : '…'} />
       <div className="row filters" role="tablist" aria-label="Jour">
         {days.map((d) => (
           <Button key={d} role="tab" aria-selected={d === date} size="small" variant={d === date ? 'primary' : 'default'} onClick={() => setDate(d)}>
@@ -72,6 +68,6 @@ export default function DayPage() {
           </ul>
         </>
       )}
-    </div>
+    </Page>
   )
 }

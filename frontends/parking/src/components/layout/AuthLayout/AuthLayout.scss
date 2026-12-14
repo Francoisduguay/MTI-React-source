@@ -1,0 +1,19 @@
+@use '../../../styles/tokens' as *;
+
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-5;
+  background: linear-gradient(160deg, $accent-soft, $bg 60%);
+
+  &__card {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  &__title {
+    color: $accent;
+  }
+}
