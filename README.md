@@ -1,5 +1,7 @@
 # Plateforme API + mini-applications — EPITA MTI
 
+> **Front attribué : Parking d'entreprise** (`frontends/parking`). La démarche et les choix sont expliqués dans [`frontends/parking/README.md`](frontends/parking/README.md) ; pour refaire le TP à la main depuis l'archive du sujet, voir [`REFAIRE-LE-TP.md`](REFAIRE-LE-TP.md).
+
 Une API Spring Boot unique (authentification, utilisateurs, API des 56 mini-applications) et une application React par mini-application. Les fronts sont **bouchonnés** : ils n'appellent jamais le backend et fonctionnent seuls.
 
 La spécification qui fait foi est dans [`../CLAUDE.md`](../CLAUDE.md) (§5 pour les API de chaque projet).
