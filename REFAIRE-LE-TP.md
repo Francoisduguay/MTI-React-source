@@ -7193,7 +7193,7 @@ export default defineConfig({
 - build, lint:styles, build-storybook ;
 - `npm run e2e` → **14 passed** (le `setup` + 13 tests), puis **une deuxième fois** → 14 passed (les tests se rejouent sur la même base) ;
 - `npm run build && npm run preview`, puis dans un autre terminal `E2E_BASE_URL=http://localhost:5127 npm run e2e` → 14 passed (le build de production fonctionne, proxy compris) ;
-- à la main, connectée en `alice@example.com` / `alice-e2e-123` : changer de jour affiche « Chargement… » et jamais le plan de la veille ;
+- à la main, après connexion en `alice@example.com` / `alice-e2e-123` : changer de jour affiche « Chargement… » et jamais le plan de la veille ;
 - **pannes simulées** (voir le README racine, « Simulation de latence et de pannes ») :
 
 ```bash
@@ -7605,8 +7605,8 @@ export function isAccessTokenExpiring(): boolean {
 **Vérifier :**
 
 - build, build-storybook, `npm run e2e` → 14 passed ;
-- connecte-toi, recharge la page (`F5`) : tu restes connectée ; onglet *Application* des outils de développement → *Session Storage* : la clé `parking.refreshToken` existe ; onglet *Network* : un seul `POST /api/auth/refresh` au rechargement ;
-- va sur http://localhost:5127/admin sans être connectée → page de connexion → après connexion, retour sur `/admin` ;
+- connecte-toi, recharge la page (`F5`) : la session est conservée ; onglet *Application* des outils de développement → *Session Storage* : la clé `parking.refreshToken` existe ; onglet *Network* : un seul `POST /api/auth/refresh` au rechargement ;
+- va sur http://localhost:5127/admin sans session → page de connexion → après connexion, retour sur `/admin` ;
 - **expiration** : relance le backend avec `JWT_ACCESS_TTL=PT1M` (dans `.env`, ou en variable avec `java -jar`), connecte-toi, attends un peu plus d'une minute et change de page : *Network* montre `POST /api/auth/refresh` **avant** l'appel ;
 - **refresh refusé** : dans *Session Storage*, remplace la valeur de `parking.refreshToken` par `x`, attends l'expiration du jeton d'accès (1 min) et change de page → retour à la connexion avec « Votre session a expiré », puis retour à la page après connexion ;
 - **Déconnexion** : *Session Storage* est vide. Remets ensuite `JWT_ACCESS_TTL=PT15M`.
@@ -8938,7 +8938,7 @@ git push
 
 **Objectif** : expliquer la démarche à qui reprendra le projet. Le README du front remplace la description du front bouchonné ; le README racine (celui de la plateforme) reçoit une ligne qui y renvoie.
 
-Adapte les passages propres au dépôt d'origine (noms, liens) si besoin.
+Adapte les passages propres au dépôt d'origine. En particulier, ton dépôt ne contiendra pas `REFAIRE-LE-TP.md` : retire la mention de ce fichier dans la ligne ajoutée au README racine et dans l'introduction du README du front.
 
 #### `README.md` — modification (diff)
 
