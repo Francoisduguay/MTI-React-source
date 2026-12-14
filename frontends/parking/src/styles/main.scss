@@ -1,52 +1,11 @@
 // ==========================================================================
-// Parking d'entreprise — feuille de style unique, écrite à la main
-// Ordre : variables, reset, mise en page, éléments communs, puis une section par page.
+// Parking d'entreprise — styles globaux.
+// Les variables (couleurs, espacements…) sont dans _tokens.scss.
+// Ordre : reset, mise en page, éléments communs, puis une section par page.
 // ==========================================================================
 
 @use 'sass:color';
-
-// ---------- Variables ----------
-
-$accent: #1d4ed8;
-$accent-dark: color.adjust($accent, $lightness: -8%);
-$accent-soft: color.mix($accent, #ffffff, 12%);
-
-$text: #172033;
-$text-muted: #5d667a;
-$bg: #f6f7fb;
-$surface: #ffffff;
-$border: #e3e6ee;
-
-$success: #15803d;
-$success-soft: #e7f6ec;
-$warning: #a16207;
-$warning-soft: #fdf6e3;
-$danger: #b91c1c;
-$danger-soft: #fdecec;
-$info: #1d4ed8;
-$info-soft: #e8efff;
-
-$font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-$space-1: 0.25rem;
-$space-2: 0.5rem;
-$space-3: 0.75rem;
-$space-4: 1rem;
-$space-5: 1.5rem;
-$space-6: 2rem;
-
-$radius: 10px;
-$radius-small: 6px;
-$shadow: 0 1px 2px rgba(23, 32, 51, 0.06), 0 4px 16px rgba(23, 32, 51, 0.06);
-
-$breakpoint: 720px;
-
-@mixin narrow {
-  @media (max-width: $breakpoint) {
-    @content;
-  }
-}
+@use 'tokens' as *;
 
 // ---------- Reset ----------
 
@@ -214,10 +173,6 @@ ul {
   &--between {
     justify-content: space-between;
   }
-
-  &--end {
-    justify-content: flex-end;
-  }
 }
 
 .grid {
@@ -231,18 +186,6 @@ ul {
     @include narrow {
       grid-template-columns: 1fr;
     }
-  }
-}
-
-.toolbar {
-  display: flex;
-  gap: $space-3;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  margin-bottom: $space-5;
-
-  .field {
-    min-width: 160px;
   }
 }
 
@@ -262,28 +205,6 @@ ul {
   border-radius: $radius;
   box-shadow: $shadow;
   padding: $space-5;
-
-  &--link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    transition: border-color 0.15s, transform 0.15s;
-
-    &:hover {
-      border-color: $accent;
-      transform: translateY(-1px);
-    }
-  }
-
-  &__title {
-    font-weight: 600;
-    margin-bottom: $space-2;
-  }
-
-  &__meta {
-    color: $text-muted;
-    font-size: 0.875rem;
-  }
 }
 
 .btn {
@@ -321,15 +242,6 @@ ul {
     }
   }
 
-  &--danger {
-    color: $danger;
-
-    &:hover:not(:disabled) {
-      border-color: $danger;
-      background: $danger-soft;
-    }
-  }
-
   &--ghost {
     background: transparent;
   }
@@ -351,9 +263,7 @@ ul {
     color: $text-muted;
   }
 
-  input,
-  select,
-  textarea {
+  input {
     padding: $space-2 $space-3;
     border: 1px solid $border;
     border-radius: $radius-small;
@@ -365,49 +275,6 @@ ul {
       border-color: $accent;
     }
   }
-
-  textarea {
-    min-height: 90px;
-    resize: vertical;
-  }
-
-  &__error {
-    color: $danger;
-    font-size: 0.8rem;
-  }
-
-  &__hint {
-    color: $text-muted;
-    font-size: 0.8rem;
-  }
-
-  &--inline {
-    flex-direction: row;
-    align-items: center;
-    gap: $space-2;
-
-    input {
-      width: auto;
-    }
-  }
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-4;
-
-  .full {
-    grid-column: 1 / -1;
-  }
-
-  @include narrow {
-    grid-template-columns: 1fr;
-  }
-}
-
-.table-wrap {
-  overflow-x: auto;
 }
 
 .table {
@@ -465,26 +332,6 @@ ul {
     background: $accent-soft;
     color: $accent-dark;
   }
-
-  &--success {
-    background: $success-soft;
-    color: $success;
-  }
-
-  &--warning {
-    background: $warning-soft;
-    color: $warning;
-  }
-
-  &--danger {
-    background: $danger-soft;
-    color: $danger;
-  }
-
-  &--info {
-    background: $info-soft;
-    color: $info;
-  }
 }
 
 .alert {
@@ -509,12 +356,6 @@ ul {
     background: $info-soft;
     border-color: color.adjust($info, $lightness: 40%);
     color: $info;
-  }
-
-  &--warning {
-    background: $warning-soft;
-    border-color: color.adjust($warning, $lightness: 45%);
-    color: $warning;
   }
 }
 
@@ -579,44 +420,6 @@ progress.progress {
     background: $accent;
     border-radius: 999px;
   }
-
-  &--success {
-    color: $success;
-
-    &::-webkit-progress-value {
-      background: $success;
-    }
-
-    &::-moz-progress-bar {
-      background: $success;
-    }
-  }
-
-  &--danger {
-    color: $danger;
-
-    &::-webkit-progress-value {
-      background: $danger;
-    }
-
-    &::-moz-progress-bar {
-      background: $danger;
-    }
-  }
-
-  &--thick {
-    height: 14px;
-  }
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: $space-3;
-  margin-top: $space-5;
-  color: $text-muted;
-  font-size: 0.9rem;
 }
 
 .muted {
@@ -629,33 +432,6 @@ progress.progress {
 
 .strong {
   font-weight: 600;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-.danger-text {
-  color: $danger;
-}
-
-.success-text {
-  color: $success;
-}
-
-dl.details {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: $space-2 $space-5;
-  margin: 0;
-
-  dt {
-    color: $text-muted;
-  }
-
-  dd {
-    margin: 0;
-  }
 }
 
 // ---------- Page : Connexion ----------
@@ -702,48 +478,10 @@ dl.details {
   margin: 0 auto;
 }
 
-.back-link {
-  display: inline-block;
-  margin-bottom: $space-4;
-  text-decoration: none;
-  color: $text-muted;
-
-  &:hover {
-    color: $accent;
-  }
-}
-
-
 .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: $space-4;
-  margin-bottom: $space-5;
-}
-
-.kpi {
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: $radius;
-  box-shadow: $shadow;
-  padding: $space-4;
-
-  &__value {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: $accent-dark;
-  }
-
-  &__label {
-    color: $text-muted;
-    font-size: 0.85rem;
-  }
 }
 
 // ---------- Page : Places du jour ----------

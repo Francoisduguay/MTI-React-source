@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "lint:styles": "sass --no-source-map src/styles/main.scss > /dev/null",
+    "lint:styles": "sass --no-source-map src:node_modules/.cache/lint-styles",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "e2e": "playwright test",
