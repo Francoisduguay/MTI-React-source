@@ -1,5 +1,6 @@
 import { Select, Table, Text } from '@/components/ui'
-import type { SpotDto, UserSummary } from '@/mocks/api'
+import type { UserSummary } from '@/lib/api/types'
+import type { SpotDto } from '@/features/parking/api'
 
 export interface SpotHolderTableProps {
   spots: SpotDto[]

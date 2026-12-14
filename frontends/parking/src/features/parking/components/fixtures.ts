@@ -1,5 +1,6 @@
 // Données fixes pour les stories des composants métier (dates figées : le rendu ne dépend pas du jour).
-import type { SpotDayDto, SpotDto, UsageDto, UserSummary } from '@/mocks/api'
+import type { UserSummary } from '@/lib/api/types'
+import type { SpotDayDto, SpotDto, UsageDto } from '@/features/parking/api'
 
 const spot = (number: string, level: string, rest: Partial<SpotDayDto>): SpotDayDto => ({
   spotId: `s-${number}`, number, level, state: 'FREE', holderId: null, holderName: null, occupantId: null, occupantName: null, mine: false, ...rest,

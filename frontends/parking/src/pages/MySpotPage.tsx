@@ -1,39 +1,33 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Page, Section } from '@/components/layout'
-import { Alert, Button, Card, List, Loader, Row, Stack, Text } from '@/components/ui'
+import { Alert, Button, Card, ErrorAlert, List, Loader, Row, Stack, Text } from '@/components/ui'
+import { parkingApi } from '@/features/parking/api'
 import { ReleaseCalendar } from '@/features/parking/components'
 import { formatDayLong, nextWorkingDays } from '@/lib/dates'
-import { mockApi, type ApiError, type MeDto } from '@/mocks/api'
+import { useAction } from '@/lib/hooks/useAction'
+import { useAsync } from '@/lib/hooks/useAsync'
 
 export default function MySpotPage() {
-  const [me, setMe] = useState<MeDto | null>(null)
+  const situation = useAsync(() => parkingApi.me(), [])
   const [selected, setSelected] = useState<string[]>([])
-  const [error, setError] = useState<string | null>(null)
-  const [reload, setReload] = useState(0)
+  const action = useAction()
 
-  useEffect(() => {
-    mockApi.mySituation().then(setMe).catch((e: ApiError) => setError(e.message))
-  }, [reload])
-
-  async function run(action: () => Promise<unknown>) {
-    setError(null)
-    try {
-      await action()
-      setSelected([])
-      setReload((n) => n + 1)
-    } catch (e) {
-      const err = e as ApiError
-      setError(err.fields ? Object.values(err.fields).join(' · ') : err.message)
-    }
+  async function act(request: () => Promise<unknown>, done: string) {
+    if (!(await action.run(request, done))) return
+    setSelected([])
+    situation.reload()
   }
 
-  if (!me) return error ? <Alert tone="error">{error}</Alert> : <Loader />
+  const me = situation.data
+  if (!me) return situation.error ? <ErrorAlert error={situation.error} onRetry={situation.reload} /> : <Loader />
   const upcoming = nextWorkingDays(15)
 
   return (
     <Page narrow>
       <h1>Ma place</h1>
-      {error && <Alert tone="error">{error}</Alert>}
+      {action.success && <Alert tone="success">{action.success}</Alert>}
+      <ErrorAlert error={action.error} />
+      <ErrorAlert error={situation.error} onRetry={situation.reload} />
       {me.spot ? (
         <Card>
           <Stack>
@@ -44,9 +38,12 @@ export default function MySpotPage() {
               taken={me.releasesTaken}
               selected={selected}
               onSelectedChange={setSelected}
-              onTakeBack={(d) => run(() => mockApi.takeBack(d))}
+              onTakeBack={(d) => act(() => parkingApi.takeBack(d), `Place reprise pour le ${formatDayLong(d)}.`)}
+              disabled={action.pending}
             />
-            <Button variant="primary" disabled={selected.length === 0} onClick={() => run(() => mockApi.release(selected))}>Libérer {selected.length} jour(s)</Button>
+            <Button variant="primary" disabled={selected.length === 0 || action.pending} onClick={() => act(() => parkingApi.release(selected), `${selected.length} jour(s) libéré(s).`)}>
+              Libérer {selected.length} jour(s)
+            </Button>
           </Stack>
         </Card>
       ) : (
@@ -61,7 +58,9 @@ export default function MySpotPage() {
               <Card>
                 <Row justify="between">
                   <span>{formatDayLong(b.day)} — place <strong>{b.spotNumber}</strong> ({b.level})</span>
-                  <Button variant="ghost" size="small" onClick={() => run(() => mockApi.cancel(b.day))}>Annuler</Button>
+                  <Button variant="ghost" size="small" disabled={action.pending} onClick={() => act(() => parkingApi.cancel(b.day), 'Réservation annulée.')}>
+                    Annuler
+                  </Button>
                 </Row>
               </Card>
             )}

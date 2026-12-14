@@ -3,3 +3,6 @@ services:
     build: .
     ports:
       - "5127:80"
+    # permet à nginx de joindre le backend lancé sur la machine hôte (cd backend && docker compose up)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

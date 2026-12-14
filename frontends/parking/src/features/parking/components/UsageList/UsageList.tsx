@@ -1,5 +1,5 @@
 import { ProgressBar, Stack } from '@/components/ui'
-import type { UsageDto } from '@/mocks/api'
+import type { UsageDto } from '@/features/parking/api'
 import './UsageList.scss'
 
 export interface UsageListProps {

@@ -75,21 +75,3 @@ ul {
   margin: 0;
   padding-left: 1.2rem;
 }
-
-// ---------- Page : Connexion ----------
-
-.login {
-  &__demo {
-    border-top: 1px solid $border;
-    padding-top: $space-4;
-
-    h2 {
-      font-size: 0.95rem;
-      margin-bottom: $space-2;
-    }
-
-    .table {
-      margin-bottom: $space-2;
-    }
-  }
-}

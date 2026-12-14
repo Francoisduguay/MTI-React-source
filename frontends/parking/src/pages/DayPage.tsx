@@ -1,52 +1,58 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Page, PageHeader } from '@/components/layout'
-import { Alert, Button, EmptyState, Loader } from '@/components/ui'
+import { Alert, Button, EmptyState, ErrorAlert, Loader } from '@/components/ui'
+import { parkingApi } from '@/features/parking/api'
 import { DayTabs, ParkingMap } from '@/features/parking/components'
-import { nextWorkingDays } from '@/lib/dates'
-import { mockApi, type ApiError, type DayDto } from '@/mocks/api'
+import { nextWorkingDays, today } from '@/lib/dates'
+import { useAction } from '@/lib/hooks/useAction'
+import { useAsync } from '@/lib/hooks/useAsync'
 
 export default function DayPage() {
-  const days = [new Date().toISOString().slice(0, 10), ...nextWorkingDays(7)].filter((d, i, all) => all.indexOf(d) === i)
-  const [date, setDate] = useState(days[1] ?? days[0])
-  const [view, setView] = useState<DayDto | null>(null)
-  const [message, setMessage] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const [reload, setReload] = useState(0)
+  const days = [today(), ...nextWorkingDays(7)]
+  const [date, setDate] = useState(days[1])
+  const day = useAsync(() => parkingApi.day(date), [date])
+  const action = useAction()
 
-  useEffect(() => {
-    setView(null)
-    mockApi.day(date).then(setView).catch((e: ApiError) => setError(e.message))
-  }, [date, reload])
-
-  async function run(action: () => Promise<unknown>, done: string) {
-    setError(null)
-    setMessage(null)
-    try {
-      await action()
-      setMessage(done)
-      setReload((n) => n + 1)
-    } catch (e) {
-      const err = e as ApiError
-      setError(err.fields ? Object.values(err.fields).join(' · ') : err.message)
-    }
+  async function act(request: () => Promise<unknown>, done: string) {
+    if (await action.run(request, done)) day.reload()
   }
 
+  // la situation affichée est toujours celle du jour sélectionné (pas celle du jour précédent pendant le chargement)
+  const view = day.data?.day === date ? day.data : undefined
   const mine = view?.spots.find((s) => s.mine && s.state === 'BOOKED')
 
   return (
     <Page>
       <PageHeader title="Places du jour" subtitle={view ? `${view.freeSpots} place(s) libre(s)` : '…'} />
       <DayTabs days={days} value={date} onChange={setDate} />
-      {message && <Alert tone="success">{message}</Alert>}
-      {error && <Alert tone="error">{error}</Alert>}
-      {!view ? <Loader /> : !view.workingDay ? <EmptyState>Jour non ouvré.</EmptyState> : (
+      {action.success && <Alert tone="success">{action.success}</Alert>}
+      <ErrorAlert error={action.error} />
+      <ErrorAlert error={day.error} onRetry={day.reload} />
+      {!view ? (
+        day.loading && <Loader />
+      ) : !view.workingDay ? (
+        <EmptyState>Jour non ouvré.</EmptyState>
+      ) : view.spots.length === 0 ? (
+        <EmptyState>Aucune place dans le parking pour l'instant.</EmptyState>
+      ) : (
         <>
           {mine && (
-            <Alert tone="info" action={<Button variant="ghost" size="small" onClick={() => run(() => mockApi.cancel(date), 'Réservation annulée.')}>Annuler</Button>}>
+            <Alert
+              tone="info"
+              action={
+                <Button variant="ghost" size="small" disabled={action.pending} onClick={() => act(() => parkingApi.cancel(date), 'Réservation annulée.')}>
+                  Annuler
+                </Button>
+              }
+            >
               Vous avez la place {mine.number} ce jour-là.
             </Alert>
           )}
-          <ParkingMap spots={view.spots} onBook={mine ? undefined : (s) => run(() => mockApi.book(date, s.spotId), `Place ${s.number} réservée.`)} />
+          <ParkingMap
+            spots={view.spots}
+            disabled={action.pending}
+            onBook={mine ? undefined : (s) => act(() => parkingApi.book(date, s.spotId), `Place ${s.number} réservée.`)}
+          />
         </>
       )}
     </Page>
