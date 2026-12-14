@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Text } from '@/components/ui'
+import { Alert, Button, Select, Text } from '@/components/ui'
 import { mockApi, type ApiError, type SpotDto, type UsageDto, type UserSummary } from '@/mocks/api'
 
 export default function ParkingAdminPage() {
@@ -45,10 +45,13 @@ export default function ParkingAdminPage() {
                 <tr key={s.id}>
                   <td><strong>{s.number}</strong><Text as="div" tone="muted" size="small">{s.level}</Text></td>
                   <td>
-                    <select value={s.holderId ?? ''} onChange={(e) => run(() => mockApi.setHolder(s.id, e.target.value || null))} aria-label={`Titulaire de ${s.number}`}>
-                      <option value="">Sans titulaire</option>
-                      {people.map((p) => <option key={p.id} value={p.id}>{p.displayName}</option>)}
-                    </select>
+                    <Select
+                      aria-label={`Titulaire de ${s.number}`}
+                      value={s.holderId ?? ''}
+                      placeholder="Sans titulaire"
+                      options={people.map((p) => ({ value: p.id, label: p.displayName }))}
+                      onChange={(holderId) => run(() => mockApi.setHolder(s.id, holderId || null))}
+                    />
                   </td>
                 </tr>
               ))}
