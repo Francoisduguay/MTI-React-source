@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Alert, Button, Loader, Text } from '@/components/ui'
 import { formatDayLong, nextWorkingDays } from '@/lib/dates'
 import { mockApi, type ApiError, type MeDto } from '@/mocks/api'
 
@@ -24,13 +25,13 @@ export default function MySpotPage() {
     }
   }
 
-  if (!me) return error ? <div className="alert alert--error">{error}</div> : <div className="loading">Chargement…</div>
+  if (!me) return error ? <Alert tone="error">{error}</Alert> : <Loader />
   const upcoming = nextWorkingDays(15)
 
   return (
     <div className="narrow-page">
       <h1>Ma place</h1>
-      {error && <div className="alert alert--error">{error}</div>}
+      {error && <Alert tone="error">{error}</Alert>}
       {me.spot ? (
         <div className="card stack">
           <p>Vous êtes titulaire de la place <strong>{me.spot.number}</strong> ({me.spot.level}). Libérez-la les jours où vous êtes absent.</p>
@@ -43,7 +44,7 @@ export default function MySpotPage() {
                   {isReleased ? (
                     <>
                       <span>{formatDayLong(d)}</span>
-                      {taken ? <span className="small">réservée par un collègue</span> : <button type="button" className="btn btn--ghost btn--small" onClick={() => run(() => mockApi.takeBack(d))}>Reprendre</button>}
+                      {taken ? <Text size="small">réservée par un collègue</Text> : <Button variant="ghost" size="small" onClick={() => run(() => mockApi.takeBack(d))}>Reprendre</Button>}
                     </>
                   ) : (
                     <>
@@ -55,19 +56,19 @@ export default function MySpotPage() {
               )
             })}
           </div>
-          <button className="btn btn--primary" disabled={selected.length === 0} onClick={() => run(() => mockApi.release(selected))}>Libérer {selected.length} jour(s)</button>
+          <Button variant="primary" disabled={selected.length === 0} onClick={() => run(() => mockApi.release(selected))}>Libérer {selected.length} jour(s)</Button>
         </div>
       ) : (
-        <p className="muted">Vous n'avez pas de place attitrée : réservez une place libérée depuis « Places du jour ».</p>
+        <Text as="p" tone="muted">Vous n'avez pas de place attitrée : réservez une place libérée depuis « Places du jour ».</Text>
       )}
       <div className="section">
         <h2>Mes réservations</h2>
-        {me.bookings.length === 0 ? <p className="muted">Aucune.</p> : (
+        {me.bookings.length === 0 ? <Text as="p" tone="muted">Aucune.</Text> : (
           <ul className="stack stack--small">
             {me.bookings.map((b) => (
               <li key={b.id} className="card row row--between">
                 <span>{formatDayLong(b.day)} — place <strong>{b.spotNumber}</strong> ({b.level})</span>
-                <button className="btn btn--ghost btn--small" onClick={() => run(() => mockApi.cancel(b.day))}>Annuler</button>
+                <Button variant="ghost" size="small" onClick={() => run(() => mockApi.cancel(b.day))}>Annuler</Button>
               </li>
             ))}
           </ul>

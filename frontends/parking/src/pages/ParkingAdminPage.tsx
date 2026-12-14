@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { mockApi, type ApiError, type SpotDto, type UsageDto, type UserSummary } from '../mocks/api'
+import { Alert, Button, Text } from '@/components/ui'
+import { mockApi, type ApiError, type SpotDto, type UsageDto, type UserSummary } from '@/mocks/api'
 
 export default function ParkingAdminPage() {
   const [spots, setSpots] = useState<SpotDto[]>([])
@@ -34,7 +35,7 @@ export default function ParkingAdminPage() {
   return (
     <div>
       <h1>Administration du parking</h1>
-      {error && <div className="alert alert--error">{error}</div>}
+      {error && <Alert tone="error">{error}</Alert>}
       <div className="grid grid--2">
         <div className="card">
           <h2>Places et titulaires</h2>
@@ -42,7 +43,7 @@ export default function ParkingAdminPage() {
             <tbody>
               {spots.map((s) => (
                 <tr key={s.id}>
-                  <td><strong>{s.number}</strong><div className="small muted">{s.level}</div></td>
+                  <td><strong>{s.number}</strong><Text as="div" tone="muted" size="small">{s.level}</Text></td>
                   <td>
                     <select value={s.holderId ?? ''} onChange={(e) => run(() => mockApi.setHolder(s.id, e.target.value || null))} aria-label={`Titulaire de ${s.number}`}>
                       <option value="">Sans titulaire</option>
@@ -56,7 +57,7 @@ export default function ParkingAdminPage() {
           <div className="row section">
             <input placeholder="Numéro (ex. C-01)" value={number} onChange={(e) => setNumber(e.target.value)} />
             <input placeholder="Niveau" value={level} onChange={(e) => setLevel(e.target.value)} />
-            <button className="btn btn--small" onClick={() => run(() => mockApi.createSpot(number, level)).then(() => { setNumber(''); setLevel('') })}>Ajouter</button>
+            <Button size="small" onClick={() => run(() => mockApi.createSpot(number, level)).then(() => { setNumber(''); setLevel('') })}>Ajouter</Button>
           </div>
         </div>
         <div className="card stack stack--small">

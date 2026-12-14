@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Alert, Button, EmptyState, Loader, Text } from '@/components/ui'
 import { formatDayShort, nextWorkingDays } from '@/lib/dates'
 import { mockApi, type ApiError, type DayDto, type SpotState } from '@/mocks/api'
 
@@ -42,30 +43,29 @@ export default function DayPage() {
       </div>
       <div className="row filters" role="tablist" aria-label="Jour">
         {days.map((d) => (
-          <button key={d} role="tab" aria-selected={d === date} className={`btn btn--small${d === date ? ' btn--primary' : ''}`} onClick={() => setDate(d)}>
+          <Button key={d} role="tab" aria-selected={d === date} size="small" variant={d === date ? 'primary' : 'default'} onClick={() => setDate(d)}>
             {formatDayShort(d)}
-          </button>
+          </Button>
         ))}
       </div>
-      {message && <div className="alert alert--success">{message}</div>}
-      {error && <div className="alert alert--error">{error}</div>}
-      {!view ? <div className="loading">Chargement…</div> : !view.workingDay ? <div className="empty">Jour non ouvré.</div> : (
+      {message && <Alert tone="success">{message}</Alert>}
+      {error && <Alert tone="error">{error}</Alert>}
+      {!view ? <Loader /> : !view.workingDay ? <EmptyState>Jour non ouvré.</EmptyState> : (
         <>
           {mine && (
-            <div className="alert alert--info row row--between">
+            <Alert tone="info" action={<Button variant="ghost" size="small" onClick={() => run(() => mockApi.cancel(date), 'Réservation annulée.')}>Annuler</Button>}>
               Vous avez la place {mine.number} ce jour-là.
-              <button className="btn btn--ghost btn--small" onClick={() => run(() => mockApi.cancel(date), 'Réservation annulée.')}>Annuler</button>
-            </div>
+            </Alert>
           )}
           <ul className="parking">
             {view.spots.map((s) => (
               <li key={s.spotId} className={`spot spot--${s.state.toLowerCase()}${s.mine ? ' spot--mine' : ''}`}>
                 <span className="spot__number">{s.number}</span>
-                <span className="small">{s.level}</span>
-                <span className="small">{LABELS[s.state]}</span>
-                {s.occupantName && <span className="small strong">{s.occupantName}</span>}
+                <Text size="small">{s.level}</Text>
+                <Text size="small">{LABELS[s.state]}</Text>
+                {s.occupantName && <Text size="small" strong>{s.occupantName}</Text>}
                 {(s.state === 'FREE' || s.state === 'RELEASED') && !mine && (
-                  <button className="btn btn--primary btn--small" onClick={() => run(() => mockApi.book(date, s.spotId), `Place ${s.number} réservée.`)}>Réserver</button>
+                  <Button variant="primary" size="small" onClick={() => run(() => mockApi.book(date, s.spotId), `Place ${s.number} réservée.`)}>Réserver</Button>
                 )}
               </li>
             ))}
