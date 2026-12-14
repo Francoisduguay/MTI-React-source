@@ -1,0 +1,9 @@
+@use '../../../../styles/tokens' as *;
+
+.day-tabs {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-wrap: wrap;
+  margin-bottom: $space-4;
+}

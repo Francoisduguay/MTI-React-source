@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Page } from '@/components/layout'
-import { Alert, Button, Card, Grid, ProgressBar, Row, Select, Stack, Table, Text } from '@/components/ui'
+import { Alert, Card, Grid, Row, Stack } from '@/components/ui'
+import { SpotForm, SpotHolderTable, UsageList } from '@/features/parking/components'
 import { mockApi, type ApiError, type SpotDto, type UsageDto, type UserSummary } from '@/mocks/api'
 
 export default function ParkingAdminPage() {
@@ -8,8 +9,6 @@ export default function ParkingAdminPage() {
   const [usage, setUsage] = useState<UsageDto[]>([])
   const [people, setPeople] = useState<UserSummary[]>([])
   const [month, setMonth] = useState(() => new Date().toISOString().slice(0, 7))
-  const [number, setNumber] = useState('')
-  const [level, setLevel] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
 
@@ -40,45 +39,16 @@ export default function ParkingAdminPage() {
       <Grid>
         <Card>
           <h2>Places et titulaires</h2>
-          <Table
-            compact
-            rows={spots}
-            rowKey={(s) => s.id}
-            columns={[
-              { key: 'spot', render: (s) => <><strong>{s.number}</strong><Text as="div" tone="muted" size="small">{s.level}</Text></> },
-              {
-                key: 'holder',
-                render: (s) => (
-                  <Select
-                    aria-label={`Titulaire de ${s.number}`}
-                    value={s.holderId ?? ''}
-                    placeholder="Sans titulaire"
-                    options={people.map((p) => ({ value: p.id, label: p.displayName }))}
-                    onChange={(holderId) => run(() => mockApi.setHolder(s.id, holderId || null))}
-                  />
-                ),
-              },
-            ]}
-          />
-          <div className="row section">
-            <input placeholder="Numéro (ex. C-01)" value={number} onChange={(e) => setNumber(e.target.value)} />
-            <input placeholder="Niveau" value={level} onChange={(e) => setLevel(e.target.value)} />
-            <Button size="small" onClick={() => run(() => mockApi.createSpot(number, level)).then(() => { setNumber(''); setLevel('') })}>Ajouter</Button>
-          </div>
+          <SpotHolderTable spots={spots} people={people} onHolderChange={(s, holderId) => run(() => mockApi.setHolder(s.id, holderId))} />
+          <SpotForm onSubmit={(number, level) => run(() => mockApi.createSpot(number, level))} />
         </Card>
         <Card>
           <Stack gap="small">
             <Row justify="between">
               <h2>Utilisation</h2>
-              <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} />
+              <input type="month" aria-label="Mois" value={month} onChange={(e) => setMonth(e.target.value)} />
             </Row>
-            {usage.map((u) => (
-              <div key={u.spotId} className="usage-row">
-                <strong>{u.number}</strong>
-                <ProgressBar value={u.rate} max={100} label={`Utilisation de ${u.number}`} />
-                <span className="num">{u.rate} % ({u.usedDays}/{u.workingDays} j)</span>
-              </div>
-            ))}
+            <UsageList usage={usage} />
           </Stack>
         </Card>
       </Grid>

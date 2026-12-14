@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Page, PageHeader } from '@/components/layout'
-import { Alert, Button, EmptyState, Loader, Text } from '@/components/ui'
-import { formatDayShort, nextWorkingDays } from '@/lib/dates'
-import { mockApi, type ApiError, type DayDto, type SpotState } from '@/mocks/api'
-
-const LABELS: Record<SpotState, string> = { HOLDER: 'Titulaire présent', RELEASED: 'Libérée', FREE: 'Libre', BOOKED: 'Réservée' }
+import { Alert, Button, EmptyState, Loader } from '@/components/ui'
+import { DayTabs, ParkingMap } from '@/features/parking/components'
+import { nextWorkingDays } from '@/lib/dates'
+import { mockApi, type ApiError, type DayDto } from '@/mocks/api'
 
 export default function DayPage() {
   const days = [new Date().toISOString().slice(0, 10), ...nextWorkingDays(7)].filter((d, i, all) => all.indexOf(d) === i)
@@ -37,13 +36,7 @@ export default function DayPage() {
   return (
     <Page>
       <PageHeader title="Places du jour" subtitle={view ? `${view.freeSpots} place(s) libre(s)` : '…'} />
-      <div className="row filters" role="tablist" aria-label="Jour">
-        {days.map((d) => (
-          <Button key={d} role="tab" aria-selected={d === date} size="small" variant={d === date ? 'primary' : 'default'} onClick={() => setDate(d)}>
-            {formatDayShort(d)}
-          </Button>
-        ))}
-      </div>
+      <DayTabs days={days} value={date} onChange={setDate} />
       {message && <Alert tone="success">{message}</Alert>}
       {error && <Alert tone="error">{error}</Alert>}
       {!view ? <Loader /> : !view.workingDay ? <EmptyState>Jour non ouvré.</EmptyState> : (
@@ -53,19 +46,7 @@ export default function DayPage() {
               Vous avez la place {mine.number} ce jour-là.
             </Alert>
           )}
-          <ul className="parking">
-            {view.spots.map((s) => (
-              <li key={s.spotId} className={`spot spot--${s.state.toLowerCase()}${s.mine ? ' spot--mine' : ''}`}>
-                <span className="spot__number">{s.number}</span>
-                <Text size="small">{s.level}</Text>
-                <Text size="small">{LABELS[s.state]}</Text>
-                {s.occupantName && <Text size="small" strong>{s.occupantName}</Text>}
-                {(s.state === 'FREE' || s.state === 'RELEASED') && !mine && (
-                  <Button variant="primary" size="small" onClick={() => run(() => mockApi.book(date, s.spotId), `Place ${s.number} réservée.`)}>Réserver</Button>
-                )}
-              </li>
-            ))}
-          </ul>
+          <ParkingMap spots={view.spots} onBook={mine ? undefined : (s) => run(() => mockApi.book(date, s.spotId), `Place ${s.number} réservée.`)} />
         </>
       )}
     </Page>

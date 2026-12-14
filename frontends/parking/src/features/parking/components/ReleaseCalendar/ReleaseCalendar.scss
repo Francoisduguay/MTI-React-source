@@ -1,0 +1,29 @@
+@use '../../../../styles/tokens' as *;
+
+.release-calendar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: $space-2;
+}
+
+.release-day {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  justify-content: space-between;
+  border: 1px solid $border;
+  border-radius: $radius-small;
+  padding: $space-2 $space-3;
+  cursor: pointer;
+
+  &--released {
+    background: $success-soft;
+    border-color: $success;
+    cursor: default;
+  }
+
+  &--taken {
+    background: $info-soft;
+    border-color: $info;
+  }
+}

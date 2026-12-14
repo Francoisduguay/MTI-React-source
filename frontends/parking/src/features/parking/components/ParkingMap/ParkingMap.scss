@@ -1,0 +1,10 @@
+@use '../../../../styles/tokens' as *;
+
+.parking-map {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: $space-3;
+}

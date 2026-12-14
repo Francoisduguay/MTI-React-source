@@ -1,0 +1,35 @@
+@use '../../../../styles/tokens' as *;
+
+.spot {
+  border: 2px solid $border;
+  border-radius: $radius;
+  padding: $space-3;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  background: $surface;
+  min-height: 140px;
+
+  &__number {
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  &--free,
+  &--released {
+    border-color: $success;
+    background: $success-soft;
+  }
+
+  &--holder,
+  &--booked {
+    background: $bg;
+    color: $text-muted;
+  }
+
+  &--mine {
+    border-color: $accent;
+    background: $accent-soft;
+    color: $text;
+  }
+}

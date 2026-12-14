@@ -1,0 +1,14 @@
+@use '../../../../styles/tokens' as *;
+
+.usage-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 150px;
+  gap: $space-3;
+  align-items: center;
+
+  &__value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,9 @@
+@use '../../../../styles/tokens' as *;
+
+.spot-form {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-wrap: wrap;
+  margin-top: $space-6;
+}

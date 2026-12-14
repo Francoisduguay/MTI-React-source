@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Page, Section } from '@/components/layout'
 import { Alert, Button, Card, List, Loader, Row, Stack, Text } from '@/components/ui'
+import { ReleaseCalendar } from '@/features/parking/components'
 import { formatDayLong, nextWorkingDays } from '@/lib/dates'
 import { mockApi, type ApiError, type MeDto } from '@/mocks/api'
 
@@ -37,27 +38,14 @@ export default function MySpotPage() {
         <Card>
           <Stack>
             <p>Vous êtes titulaire de la place <strong>{me.spot.number}</strong> ({me.spot.level}). Libérez-la les jours où vous êtes absent.</p>
-            <div className="release-grid">
-              {upcoming.map((d) => {
-                const isReleased = me.releases.includes(d)
-                const taken = me.releasesTaken.includes(d)
-                return (
-                  <label key={d} className={`release-day${isReleased ? ' release-day--released' : ''}${taken ? ' release-day--taken' : ''}`}>
-                    {isReleased ? (
-                      <>
-                        <span>{formatDayLong(d)}</span>
-                        {taken ? <Text size="small">réservée par un collègue</Text> : <Button variant="ghost" size="small" onClick={() => run(() => mockApi.takeBack(d))}>Reprendre</Button>}
-                      </>
-                    ) : (
-                      <>
-                        <input type="checkbox" checked={selected.includes(d)} onChange={(e) => setSelected(e.target.checked ? [...selected, d] : selected.filter((x) => x !== d))} />
-                        <span>{formatDayLong(d)}</span>
-                      </>
-                    )}
-                  </label>
-                )
-              })}
-            </div>
+            <ReleaseCalendar
+              days={upcoming}
+              released={me.releases}
+              taken={me.releasesTaken}
+              selected={selected}
+              onSelectedChange={setSelected}
+              onTakeBack={(d) => run(() => mockApi.takeBack(d))}
+            />
             <Button variant="primary" disabled={selected.length === 0} onClick={() => run(() => mockApi.release(selected))}>Libérer {selected.length} jour(s)</Button>
           </Stack>
         </Card>
