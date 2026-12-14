@@ -14,7 +14,7 @@ function AppRoutes() {
   return (
     <AppLayout>
       <Routes>
-        <Route path="/login" element={user ? <Navigate to="/" replace /> : <LoginPage />} />
+        <Route path="/login" element={<LoginPage />} />
         <Route path="/" element={<RequireAuth><DayPage /></RequireAuth>} />
         <Route path="/me" element={<RequireAuth><MySpotPage /></RequireAuth>} />
         <Route path="/admin" element={<RequireAuth admin><ParkingAdminPage /></RequireAuth>} />

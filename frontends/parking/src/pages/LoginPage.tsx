@@ -1,24 +1,28 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 import { AuthLayout } from '@/components/layout'
-import { Button, ErrorAlert, Field, Stack } from '@/components/ui'
+import { Alert, Button, ErrorAlert, Field, Stack } from '@/components/ui'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { useAction } from '@/lib/hooks/useAction'
 
 export default function LoginPage() {
-  const { login } = useAuth()
-  const navigate = useNavigate()
+  const { user, sessionExpired, login } = useAuth()
+  const location = useLocation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const action = useAction()
 
+  // Une fois connecté, retour à la page demandée avant la redirection vers la connexion.
+  if (user) return <Navigate to={(location.state as { from?: string } | null)?.from ?? '/'} replace />
+
   async function onSubmit(event: FormEvent) {
     event.preventDefault()
-    if (await action.run(() => login(email, password))) navigate('/', { replace: true })
+    await action.run(() => login(email, password))
   }
 
   return (
     <AuthLayout title="Parking d'entreprise" subtitle="Partage des places de parking attribuées">
+      {sessionExpired && !action.error && <Alert tone="info">Votre session a expiré : reconnectez-vous pour continuer.</Alert>}
       <ErrorAlert error={action.error} />
 
       <form onSubmit={onSubmit}>
