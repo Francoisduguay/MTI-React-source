@@ -1,0 +1,11 @@
+@use '../../../styles/tokens' as *;
+
+.search-form {
+  display: flex;
+  gap: $space-2;
+
+  input {
+    @include control;
+    min-width: 240px;
+  }
+}

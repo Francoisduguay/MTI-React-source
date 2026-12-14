@@ -23,5 +23,5 @@ type Story = StoryObj<typeof meta>
 export const User: Story = {}
 
 export const Admin: Story = {
-  args: { userName: 'Admin Démo', isAdmin: true, nav: [...nav, { to: '/admin', label: 'Administration' }] },
+  args: { userName: 'Admin Démo', isAdmin: true, nav: [...nav, { to: '/admin', label: 'Administration' }, { to: '/users', label: 'Utilisateurs' }] },
 }

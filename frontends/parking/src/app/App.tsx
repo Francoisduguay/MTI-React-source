@@ -5,6 +5,7 @@ import DayPage from '@/pages/DayPage'
 import LoginPage from '@/pages/LoginPage'
 import MySpotPage from '@/pages/MySpotPage'
 import ParkingAdminPage from '@/pages/ParkingAdminPage'
+import UsersPage from '@/pages/UsersPage'
 import { AppLayout } from './AppLayout'
 
 
@@ -18,6 +19,7 @@ function AppRoutes() {
         <Route path="/" element={<RequireAuth><DayPage /></RequireAuth>} />
         <Route path="/me" element={<RequireAuth><MySpotPage /></RequireAuth>} />
         <Route path="/admin" element={<RequireAuth admin><ParkingAdminPage /></RequireAuth>} />
+        <Route path="/users" element={<RequireAuth admin><UsersPage /></RequireAuth>} />
         <Route path="*" element={<Navigate to={user ? '/' : '/login'} replace />} />
       </Routes>
     </AppLayout>

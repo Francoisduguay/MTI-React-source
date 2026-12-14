@@ -17,8 +17,9 @@ export interface SelectProps
 }
 
 /**
- * Liste déroulante native pilotée par un tableau d'options, sans habillage propre (style natif).
- * Sans libellé visible, donner un `aria-label`.
+ * Liste déroulante native pilotée par un tableau d'options, sans habillage propre :
+ * dans un `<Field>`, elle prend le style des champs ; seule (dans un tableau), le style natif.
+ * Hors d'un `<Field>`, donner un `aria-label`.
  */
 export function Select({ value, options, onChange, placeholder, ...props }: SelectProps) {
   return (

@@ -4,7 +4,7 @@ import './Badge.scss'
 
 export interface BadgeProps {
   /** Couleur sémantique de l'étiquette. */
-  tone?: 'neutral' | 'accent'
+  tone?: 'neutral' | 'accent' | 'danger'
   children: ReactNode
 }
 

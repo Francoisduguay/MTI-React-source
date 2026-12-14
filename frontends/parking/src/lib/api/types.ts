@@ -39,3 +39,12 @@ export interface ApiError {
   /** Erreurs de validation (400 VALIDATION_ERROR) : champ → message. */
   fields?: Record<string, string>
 }
+
+/** Page de résultats (listes paginées). */
+export interface Page<T> {
+  content: T[]
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+}

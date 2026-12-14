@@ -3,8 +3,8 @@ import { cx } from '@/lib/cx'
 import './Button.scss'
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'style'> {
-  /** `primary` : action principale de l'écran · `ghost` : action secondaire discrète. */
-  variant?: 'default' | 'primary' | 'ghost'
+  /** `primary` : action principale de l'écran · `danger` : action destructrice · `ghost` : action secondaire discrète. */
+  variant?: 'default' | 'primary' | 'danger' | 'ghost'
   /** `small` : onglets, listes, en-têtes. */
   size?: 'medium' | 'small'
 }

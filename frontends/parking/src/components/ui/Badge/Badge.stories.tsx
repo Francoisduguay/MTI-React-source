@@ -14,6 +14,8 @@ export const Neutral: Story = {}
 
 export const Accent: Story = { args: { tone: 'accent', children: 'admin' } }
 
+export const Danger: Story = { args: { tone: 'danger', children: 'désactivé' } }
+
 /** Après un texte, le badge prend une marge à gauche. */
 export const AfterText: Story = {
   args: { tone: 'accent', children: 'admin' },

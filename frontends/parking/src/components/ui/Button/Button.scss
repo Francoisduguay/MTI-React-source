@@ -35,6 +35,15 @@
     }
   }
 
+  &--danger {
+    color: $danger;
+
+    &:hover:not(:disabled) {
+      border-color: $danger;
+      background: $danger-soft;
+    }
+  }
+
   &--ghost {
     background: transparent;
   }

@@ -20,4 +20,9 @@
     background: $accent-soft;
     color: $accent-dark;
   }
+
+  &--danger {
+    background: $danger-soft;
+    color: $danger;
+  }
 }

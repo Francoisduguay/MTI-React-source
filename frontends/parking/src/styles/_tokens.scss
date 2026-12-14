@@ -56,3 +56,18 @@ $breakpoint: 720px;
     @content;
   }
 }
+
+// ---------- Mixins partagés ----------
+
+/// Habillage commun des contrôles de saisie (input, select) : Field, SearchForm.
+@mixin control {
+  padding: $space-2 $space-3;
+  border: 1px solid $border;
+  border-radius: $radius-small;
+  background: $surface;
+
+  &:focus {
+    outline: 2px solid $accent-soft;
+    border-color: $accent;
+  }
+}

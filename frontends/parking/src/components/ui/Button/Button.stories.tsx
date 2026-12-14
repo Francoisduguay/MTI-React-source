@@ -15,6 +15,8 @@ export const Default: Story = {}
 
 export const Primary: Story = { args: { variant: 'primary', children: 'Se connecter' } }
 
+export const Danger: Story = { args: { variant: 'danger', children: 'Supprimer' } }
+
 export const Ghost: Story = { args: { variant: 'ghost', children: 'Déconnexion' } }
 
 export const Small: Story = { args: { size: 'small', variant: 'primary', children: 'Réserver' } }

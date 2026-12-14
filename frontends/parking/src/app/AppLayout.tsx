@@ -7,7 +7,10 @@ const NAV: NavItem[] = [
   { to: '/me', label: 'Ma place' },
 ]
 
-const ADMIN_NAV: NavItem[] = [{ to: '/admin', label: 'Administration' }]
+const ADMIN_NAV: NavItem[] = [
+  { to: '/admin', label: 'Administration' },
+  { to: '/users', label: 'Utilisateurs' },
+]
 
 /** Branche le gabarit AppLayout sur la session : navigation selon le rôle, nom, déconnexion. */
 export function AppLayout({ children }: { children: ReactNode }) {
