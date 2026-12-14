@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Page, Section } from '@/components/layout'
-import { Alert, Button, Card, Loader, Stack, Text } from '@/components/ui'
+import { Alert, Button, Card, List, Loader, Row, Stack, Text } from '@/components/ui'
 import { formatDayLong, nextWorkingDays } from '@/lib/dates'
 import { mockApi, type ApiError, type MeDto } from '@/mocks/api'
 
@@ -66,14 +66,18 @@ export default function MySpotPage() {
       )}
       <Section title="Mes réservations">
         {me.bookings.length === 0 ? <Text as="p" tone="muted">Aucune.</Text> : (
-          <ul className="stack stack--small">
-            {me.bookings.map((b) => (
-              <li key={b.id} className="card row row--between">
-                <span>{formatDayLong(b.day)} — place <strong>{b.spotNumber}</strong> ({b.level})</span>
-                <Button variant="ghost" size="small" onClick={() => run(() => mockApi.cancel(b.day))}>Annuler</Button>
-              </li>
-            ))}
-          </ul>
+          <List
+            items={me.bookings}
+            getKey={(b) => b.id}
+            renderItem={(b) => (
+              <Card>
+                <Row justify="between">
+                  <span>{formatDayLong(b.day)} — place <strong>{b.spotNumber}</strong> ({b.level})</span>
+                  <Button variant="ghost" size="small" onClick={() => run(() => mockApi.cancel(b.day))}>Annuler</Button>
+                </Row>
+              </Card>
+            )}
+          />
         )}
       </Section>
     </Page>

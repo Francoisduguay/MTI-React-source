@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Page } from '@/components/layout'
-import { Alert, Button, Card, Grid, Row, Select, Stack, Text } from '@/components/ui'
+import { Alert, Button, Card, Grid, ProgressBar, Row, Select, Stack, Table, Text } from '@/components/ui'
 import { mockApi, type ApiError, type SpotDto, type UsageDto, type UserSummary } from '@/mocks/api'
 
 export default function ParkingAdminPage() {
@@ -40,24 +40,26 @@ export default function ParkingAdminPage() {
       <Grid>
         <Card>
           <h2>Places et titulaires</h2>
-          <table className="table table--compact">
-            <tbody>
-              {spots.map((s) => (
-                <tr key={s.id}>
-                  <td><strong>{s.number}</strong><Text as="div" tone="muted" size="small">{s.level}</Text></td>
-                  <td>
-                    <Select
-                      aria-label={`Titulaire de ${s.number}`}
-                      value={s.holderId ?? ''}
-                      placeholder="Sans titulaire"
-                      options={people.map((p) => ({ value: p.id, label: p.displayName }))}
-                      onChange={(holderId) => run(() => mockApi.setHolder(s.id, holderId || null))}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Table
+            compact
+            rows={spots}
+            rowKey={(s) => s.id}
+            columns={[
+              { key: 'spot', render: (s) => <><strong>{s.number}</strong><Text as="div" tone="muted" size="small">{s.level}</Text></> },
+              {
+                key: 'holder',
+                render: (s) => (
+                  <Select
+                    aria-label={`Titulaire de ${s.number}`}
+                    value={s.holderId ?? ''}
+                    placeholder="Sans titulaire"
+                    options={people.map((p) => ({ value: p.id, label: p.displayName }))}
+                    onChange={(holderId) => run(() => mockApi.setHolder(s.id, holderId || null))}
+                  />
+                ),
+              },
+            ]}
+          />
           <div className="row section">
             <input placeholder="Numéro (ex. C-01)" value={number} onChange={(e) => setNumber(e.target.value)} />
             <input placeholder="Niveau" value={level} onChange={(e) => setLevel(e.target.value)} />
@@ -73,7 +75,7 @@ export default function ParkingAdminPage() {
             {usage.map((u) => (
               <div key={u.spotId} className="usage-row">
                 <strong>{u.number}</strong>
-                <progress className="progress" value={u.rate} max={100} />
+                <ProgressBar value={u.rate} max={100} label={`Utilisation de ${u.number}`} />
                 <span className="num">{u.rate} % ({u.usedDays}/{u.workingDays} j)</span>
               </div>
             ))}

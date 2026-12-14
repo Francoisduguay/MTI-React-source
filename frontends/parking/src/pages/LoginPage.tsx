@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { AuthLayout } from '@/components/layout'
-import { Alert, Badge, Button, Field, Stack, Text } from '@/components/ui'
+import { Alert, Badge, Button, Field, Stack, Table, Text } from '@/components/ui'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { mockApi, type ApiError } from '@/mocks/api'
 
@@ -50,43 +50,41 @@ export default function LoginPage() {
 
       <div className="login__demo">
         <h2>Comptes de démonstration</h2>
-        <table className="table table--compact">
-          <thead>
-            <tr>
-              <th>Nom</th>
-              <th>Email</th>
-              <th>Mot de passe</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {accounts.map((a) => (
-              <tr key={a.email}>
-                <td>
+        <Table
+          compact
+          rows={accounts}
+          rowKey={(a) => a.email}
+          columns={[
+            {
+              key: 'name',
+              header: 'Nom',
+              render: (a) => (
+                <>
                   {a.displayName}
                   {a.role === 'ADMIN' && <Badge tone="accent">admin</Badge>}
                   {a.note && <Text as="div" tone="muted" size="small">{a.note}</Text>}
-                </td>
-                <td>{a.email}</td>
-                <td>
-                  <code>{a.password}</code>
-                </td>
-                <td>
-                  <Button
-                    variant="ghost"
-                    size="small"
-                    onClick={() => {
-                      setEmail(a.email)
-                      setPassword(a.password)
-                    }}
-                  >
-                    Utiliser
-                  </Button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                </>
+              ),
+            },
+            { key: 'email', header: 'Email', render: (a) => a.email },
+            { key: 'password', header: 'Mot de passe', render: (a) => <code>{a.password}</code> },
+            {
+              key: 'use',
+              render: (a) => (
+                <Button
+                  variant="ghost"
+                  size="small"
+                  onClick={() => {
+                    setEmail(a.email)
+                    setPassword(a.password)
+                  }}
+                >
+                  Utiliser
+                </Button>
+              ),
+            },
+          ]}
+        />
         <Text as="p" tone="muted" size="small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</Text>
       </div>
     </AuthLayout>

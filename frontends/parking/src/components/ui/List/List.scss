@@ -1,0 +1,9 @@
+@use '../../../styles/tokens' as *;
+
+// le retrait à gauche de <ul> (styles globaux) est conservé : c'est le rendu d'origine
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  list-style: none;
+}
